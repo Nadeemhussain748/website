@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courier Website</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .top-navbar {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 15px;
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+    }
+    .top-navbar a {
+      text-decoration: none;
+      font-weight: bold;
+      color: #333;
+      position: relative;
+    }
+    .top-navbar a:hover {
+      color: orange;
+    }
+    .top-navbar a::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #333;
+      color: #fff;
+      padding: 3px 6px;
+      font-size: 10px;
+      border-radius: 3px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+    .top-navbar a:hover::after {
+      opacity: 1;
+    }
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 10px 20px;
+      background: #cb9090;
+    }
+    .navbar a img, .profile-icon {
+      width: 25px;
+      height: 25px;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+    .profile-icon {
+      border-radius: 50%;
+      border: 1.5px solid #f1eeee;
+    }
+    .hero {
+      position: relative;
+      text-align: center;
+      color: #000;
+      padding: 60px 20px;
+    }
+    .hero-bg {
+      width: 300px;
+      height: 300px;
+      max-height: 400px;
+      object-fit: cover;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2rem;
+      text-shadow: 2px 2px #fff;
+    }
+    .quote-form, .signin-section {
+      background: #f9f9f9;
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    .quote-form h2, .signin-section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+      color: #333;
+    }
+    .quote-form input, .quote-form select, .quote-form textarea, .signin-form input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .quote-form textarea {
+      height: 60px;
+      resize: none;
+    }
+    .quote-form .form-row, .quote-form .dimensions {
+      display: flex;
+      gap: 10px;
+    }
+    .quote-form .form-row input, .quote-form .form-row select {
+      flex: 1;
+    }
+    .signin-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .signin-form button {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background-color: #007BFF;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .signin-form button:hover {
+      background-color: #0056b3;
+    }
+    .signin-form a {
+      color: #007BFF;
+      text-decoration: none;
+    }
+    .signin-form a:hover {
+      text-decoration: underline;
+    }
+    .couriers, .features, .stores, .we-ship-best, .services {
+      text-align: center;
+      padding: 30px 20px;
+    }
+    .courier-icons, .feature-icons, .store-icons, .we-ship-best-boxes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      align-items: center;
+    }
+    .courier, .feature, .store, .we-ship-best .service-card {
+      text-align: center;
+      max-width: 120px;
+      position: relative;
+    }
+    .courier img, .feature img, .store img, .we-ship-best img {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 5px;
+    }
+    .courier p, .feature p, .store p, .we-ship-best p {
+      font-weight: bold;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+    .service-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .service-card:hover {
+      transform: scale(1.05);
+    }
+    .footer-section {
+      margin-top: 15px;
+      text-align: center;
+      padding: 20px 0;
+    }
+    .newsletter {
+      margin-top: 15px;
+      text-align: center;
+    }
+    .newsletter input {
+      padding: 10px;
+      width: 200px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-right: 10px;
+    }
+    .newsletter button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      background-color: #007BFF;
+      color: #fff;
+      cursor: pointer;
+    }
+    .newsletter button:hover {
+      background-color: #0056b3;
+    }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      overflow: hidden;
+      font-size: 14px;
+      color: #555;
+      display: flex;
+      justify-content: space-between;
+    }
+    .footer-bottom a {
+      color: #007BFF;
+      text-decoration: none;
+    }
+    .footer-bottom a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 768px) {
+      .quote-form .form-row {
+        flex-direction: column;
+      }
+      .quote-form .dimensions input, .quote-form .dimensions select {
+        width: 100%;
+      }
+      .services-boxes {
+        grid-template-columns: 1fr 1fr;
+      }
+      .store img, .courier img, .feature img, .we-ship-best img {
+        width: 40px;
+        height: 40px;
+      }
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+      .navbar {
+        justify-content: center;
+      }
+      .navbar a {
+        margin: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <a href="#" data-tooltip="Home">
+        <img src="images/icons/homeicon.png" alt="Home" class="nav-icon"></a>
+      <a href="tel:+919042910808">
+        <img src="images/icons/phoneicon.png" alt="Contact" class="nav-icon"></a>
+      <a href="https://www.linkedin.com/company/shipyard" target="_blank">
+        <img src="images/icons/linkedinicon.png" alt="LinkedIn" class="nav-icon"></a>
+      <a href="https://github.com/topics/shipping?l=c%23" target="_blank">
+        <img src="images/icons/githubicon.png" alt="GitHub" class="nav-icon"></a>
+      <a href="support@shipnerd.com">
+        <img src="images/icons/emailicon.png" alt="Email" class="nav-icon"></a>
+      <img src="images/icons/profile.png" alt="Profile" class="profile-icon">
+      <input type="text" placeholder="Search..." style="margin-left:15px; padding:5px; border-radius:5px; border:1px solid #ccc;">
+    </div>
+    <nav class="top-navbar">
+      <a href="#couriers" data-tooltip="courier partners">Courier Partners</a>
+      <a href="#features" data-tooltip="What we offer">Features</a>
+      <a href="#stores" data-tooltip="Stores we work with">Store Partners</a>
+      <a href="#services" data-tooltip="Shipping services options">Shipping Services</a>
+      <a href="#signin" data-tooltip="Sign in to your account">Sign In</a>
+      <a href="#map" data-tooltip="Find us on map">Find Us</a>
+    </nav>
+  </header>
+  <section class="hero" id="home">
+    <h1>Fast & Reliable Delivery</h1>
+    <img src="images/icons/globeairplane.png" alt="Hero Background" class="hero-bg">
+  </section>
+  <section class="quote-form">
+    <h2><strong>Get a Quick Quote</strong></h2>
+    <form>
+      <div class="form-group">
+        <label><input type="radio" name="type" checked> Package</label>
+        <label><input type="radio" name="type"> Pallet</label>
+      </div>
+      <label>Ship From</label>
+      <select required>
+        <option value="">Select Country</option>
+        <option value="US">United States</option>
+        <option value="CA">Canada</option>
+        <option value="IN">India</option>
+      </select>
+      <input type="text" placeholder="Zip Code" required>
+      <label>Ship To</label>
+      <select required>
+        <option value="">Select Country</option>
+        <option value="US">United States</option>
+        <option value="CA">Canada</option>
+        <option value="IN">India</option>
+      </select>
+      <input type="text" placeholder="Zip Code" required>
+      <label>Weight</label>
+      <div class="form-row">
+        <input type="number" placeholder="Weight" required>
+        <select>
+          <option>LBS</option>
+          <option>KGS</option>
+        </select>
+      </div>
+      <label>Dimensions (Optional)</label>
+      <div class="dimensions form-row">
+        <input type="text" placeholder="L">
+        <input type="text" placeholder="W">
+        <input type="text" placeholder="H">
+        <select>
+          <option>IN</option>
+          <option>CM</option>
+        </select>
+      </div>
+      <label>Phone Number</label>
+      <input type="tel" placeholder="Enter your phone number" required>
+      <label>Pickup Address</label>
+      <textarea placeholder="Street, City, Zip" required></textarea>
+      <label>Delivery Address</label>
+      <textarea placeholder="Street, City, Zip" required></textarea>
+      <label>Special Instructions</label>
+      <textarea placeholder="Any extra info (optional)"></textarea>
+      <button type="submit" class="blue-btn">Get Quote Now!</button>
+    </form>
+  </section>
+  <section class="couriers" id="couriers">
+    <h2><strong>Courier Partners</strong></h2>
+    <div class="courier-icons">
+      <div class="courier" title="Courier 1 - Fast and reliable">
+        <img src="images/icons/courier1.png" alt="Courier 1">
+        <p>UPS</p>
+      </div>
+      <div class="courier" title="Courier 2 - Worldwide coverage">
+        <img src="images/icons/courier2.png" alt="Courier 2">
+        <p>DHL</p>
+      </div>
+      <div class="courier" title="Courier 3 - Affordable shipping">
+        <img src="images/icons/courier3.png" alt="Courier 3">
+        <p>FedEx</p>
+      </div>
+      <div class="courier" title="Courier 4 - Express service">
+        <img src="images/icons/courier4.png" alt="Courier 4">
+        <p>TForce</p>
+      </div>
+    </div>
+  </section>
+  <section class="features" id="features">
+    <h2><strong>Features</strong></h2>
+    <div class="feature-icons">
+      <div class="feature" title="Fast Delivery">
+        <img src="images/icons/fastdelivery.png" alt="Fast Delivery">
+        <p>Fast Delivery</p>
+      </div>
+      <div class="feature" title="Real-time Tracking">
+        <img src="images/icons/tracking.png" alt="Tracking">
+        <p>Tracking</p>
+      </div>
+      <div class="feature" title="Secure Packaging">
+        <img src="images/icons/securepackaging.png" alt="Secure Packaging">
+        <p>Secure Packaging</p>
+      </div>
+      <div class="feature" title="Customer Support 24/7">
+        <img src="images/icons/customersupport.png" alt="Customer Support">
+        <p>Customer Support</p>
+      </div>
+      <div class="feature" title="Affordable Pricing">
+        <img src="images/icons/affordablepricing.png" alt="Affordable Pricing">
+        <p>Affordable Pricing</p>
+      </div>
+    </div>
+  </section>
+  <section class="stores" id="stores">
+    <h2><strong>Our Store Partners</strong></h2>
+    <div class="store-icons">
+      <div class="store">
+        <img src="images/icons/amazon.png" alt="Amazon">
+        <a href="https://www.amazon.in" target="_blank" class="blue-btn">Shop Now</a>
+      </div>
+      <div class="store">
+        <img src="images/icons/walmart.png" alt="Walmart">
+        <a href="https://www.walmart.com" target="_blank" class="blue-btn">Shop Now</a>
+      </div>
+      <div class="store">
+        <img src="images/icons/shopify.png" alt="Shopify">
+        <a href="https://www.shopify.com" target="_blank" class="blue-btn">Shop Now</a>
+      </div>
+      <div class="store">
+        <img src="images/icons/bigcommerce.png" alt="BigCommerce">
+        <a href="https://www.bigcommerce.com" target="_blank" class="blue-btn">Shop Now</a>
+      </div>
+       <div class="store">
+        <img src="images/icons/faire.png" alt="BigCommerce">
+        <a href="https://www.faire.com/" target="_blank" class="blue-btn">Shop Now</a>
+      </div>
+       <div class="store">
+        <img src="images/icons/squarespace.png" alt="BigCommerce">
+        <a href="https://www.squarespace.com/" target="_blank" class="blue-btn">Shop Now</a>
+      </div>
+       <div class="store">
+        <img src="images/icons/reverb.png" alt="BigCommerce">
+        <a href="https://reverb.com/" target="_blank" class="blue-btn">Shop Now</a>
+      </div>
+      <div class="store">
+        <img src="images/icons/ebay.png" alt="BigCommerce">
+        <a href="https://www.ebay.com/" target="_blank" class="blue-btn">Shop Now</a>
+      </div>
+      <div class="store">
+        <img src="images/icons/etsy.png" alt="BigCommerce">
+        <a href="https://www.etsy.com/in-en/" target="_blank" class="blue-btn">Shop Now</a>
+      </div>
+    </div>
+  </section>
+  <section class="How it works">
+    <h2>How shipnerd works</h2>
+    <p>Without the right tools, shipping packages is often time consuming and overly expensive - it doesn’t have to be! Our cloud based shipping platform empowers you with highly discounted shipping rates from the most reliable couriers… for free!</p>
+  </br>
+  <p>To automate your shipping, we also integrate with the most popular e-commerce platforms & order management systems. Our close relationships with leading couriers & LTL freight providers ensure your shipments arrive safely and at competitive rates with no volume commitments. Let ShipNerd handle the science of shipping so that you can focus on success.</p>
+  </section>
+  <section class="we-ship-best">
+    <h2><strong>We Ship With The Best</strong></h2>
+    <div class="we-ship-best-boxes">
+      <div class="service-card">
+        <img src="images/icons/courier1.png" alt="UPS">
+      </div>
+      <div class="service-card">
+        <img src="images/icons/courier2.png" alt="DHL">
+      </div>
+      <div class="service-card">
+        <img src="images/icons/courier3.png" alt="FedEx">
+      </div>
+    </div>
+  </section>
+  <section class="services" id="services">
+    <h2><strong>Shipping Services</strong></h2>
+    <p>We offer four different levels of service. We only ship with reliable, world class couriers, 
+    and every shipment comes with a tracking number. Know your package is always in good hands. Guaranteed.</p>
+    <div class="service-card">
+      <img src="images/icons/fast.png" alt="fast-service">
+      <h3>Fast</h3>
+      <p>Our least urgent option. Your package will arrive in 3–5 business days, by ground</p>
+    </div>
+    <div class="service-card">
+      <h3>Faster</h3>
+      <img src="images/icons/faster.png" alt="faster-service">
+      <p>Quick and easy, typically gets your package there by air in 2-3 days. Routine customs brokerage included.</p>
+    </div>
+    <div class="service-card">
+      <h3>Fastest</h3>
+      <img src="images/icons/fastest.png" alt="fastest-service">
+      <p>Turn it up a notch. Your package will be there in 1 day, typically by air. Routine customs brokerage included.</p>
+    </div>
+    <div class="service-card">
+      <h3>Hyperspeed</h3>
+      <img src="images/icons/hyperspeed.png" alt="hyperspeed-service">
+      <p>This is our top speed. It’s a 1-day service, with earlier delivery time. Routine customs brokerage included.</p>
+    </div>
+  </section>
+  <section class="smart-sync" style="display:flex; align-items:center; justify-content:space-between; padding:50px 20px; background:#f5f5f5;">
+  <div class="sync-content" style="flex:1; padding-right:20px;">
+    <h2>Smart Sync Technology</h2>
+    <p>Our Smart Sync Technology ensures your shipments are tracked seamlessly from start to finish. 
+       From package documentation to delivery, every step is monitored in real-time to ensure accuracy and speed.</p>
+    <ul>
+      <li>Automatic Package Documentation</li>
+      <li>Real-Time Tracking</li>
+      <li>Efficient Transportation</li>
+      <li>Reliable Shipping & Delivery</li>
+      <li>Safe & Transparent Process</li>
+    </ul>
+    <button style="padding:10px 20px; background:#007BFF; color:#fff; border:none; border-radius:5px; cursor:pointer;">Learn More</button>
+  </div>
+  <div class="sync-flowchart" style="flex:1; text-align:center;">
+    <img src="images/icons/flowchart.png" alt="Delivery Flowchart" style="max-width:100%; height:auto; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+  </div>
+</section>
+<section class="pricing">
+  <h2>Our Pricing Plans</h2>
+  <p>Choose the plan that best fits your business needs</p>
+  <div class="pricing-cards">
+    <div class="pricing-card">
+      <h3>Basic</h3>
+      <p class="price">$19<span>/month</span></p>
+      <ul>
+        <li>&check; 5 Shipments / Day</li>
+        <li>&check; Standard Support</li>
+        <li>&check; Basic Analytics</li>
+      </ul>
+      <button>Get Started</button>
+    </div>
+    <div class="pricing-card popular">
+      <h3>Pro</h3>
+      <p class="price">$49<span>/month</span></p>
+      <ul>
+        <li>&check; 50 Shipments / Day</li>
+        <li>&check; Priority Support</li>
+        <li>&check; Advanced Analytics</li>
+      </ul>
+      <button>Choose Plan</button>
+    </div>
+    <div class="pricing-card">
+      <h3>Enterprise</h3>
+      <p class="price">Custom</p>
+      <ul>
+        <li>&check; Unlimited Shipments</li>
+        <li>&check; Dedicated Manager</li>
+        <li>&check; API Access</li>
+      </ul>
+      <button>Contact Us</button>
+    </div>
+  </div>
+</section>
+  <section id="signin" class="signin-section">
+    <h2>Sign In</h2>
+    <form class="signin-form" action="https://www.shipnerd.com" method="get">
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required>
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" placeholder="Enter your password" required>
+      <button type="submit" class="blue-btn">Sign In</button>
+      <p>Don't have an account? <a href="#">Sign Up</a></p>
+    </form>
+  </section>
+  <section class="testimonials">
+  <h2>What Our Customers Say</h2>
+  <div class="testimonial-cards">
+    <div class="testimonial">
+      <p>"ShipNerd made our deliveries fast and cost-effective. Highly recommended!"</p>
+      <h4>- Rahul Kumar</h4>
+    </div>
+
+    <div class="testimonial">
+      <p>"Great service and excellent support. I saved 30% on my shipping costs."</p>
+      <h4>- Anjali Singh</h4>
+    </div>
+
+    <div class="testimonial">
+      <p>"Easy to use platform with reliable couriers. It’s a game changer for my business."</p>
+      <h4>- Mohammed Ali</h4>
+    </div>
+  </div>
+</section>
+  <section id="map" style="margin:30px auto;max-width:900px;text-align:center;">
+    <h2>Our Location</h2>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2921.3100439823057!2d-83.0129875!3d42.3031782!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x883b2c8b6990e8d9%3A0xf9b7e354a51bf0c6!2sShipNerd%20Inc!5e0!3m2!1sen!2s!4v1695917770000!5m2!1sen!2s" width="100%" height="450" style="border:0;border-radius:12px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+  <div class="footer-section">
+    <p>Visit Us On:</p>
+    <div class="social-icons">
+      <div><a href="https://www.facebook.com/ShipNerd/"><img src="images/icons/facebook.png" alt="Facebook"></a></div>
+      <div><a href="https://www.instagram.com/ship_nerd/?hl=en"><img src="images/icons/instagram.jpeg" alt="Instagram"></a></div>
+      <div><a href="https://x.com/Ship_Nerd/status/1085952426509778944"><img src="images/icons/twitter.png" alt="Twitter"></a></div>
+      <div><a href="https://www.youtube.com/@shipnerd6590?reload=9"><img src="images/icons/youtube.png" alt="YouTube"></a></div>
+    </div>
+    <div class="newsletter">
+      <input type="email" placeholder="Enter your email">
+      <button>Subscribe</button>
+    </div>
+  </div>
+<hr style="margin-top: 50px; border: 0.5px solid #ccc;">
+<div class="footer-bottom">
+  <p style="text-align: left; display: inline-block; margin: 10px 0;">
+    &copy; Shipnerm.com 2025| <a href="https://www.shipnerd.com/tos" target="_blank">Terms of Service</a>
+  </p>
+  <p style="text-align: right; display: inline-block; margin: 10px 0;">
+    We Accept: <img src="images/icons/visa.png" alt="Visa" style="height:20px; margin-left:5px;">
+    <img src="images/icons/mastercard.png" alt="MasterCard" style="height:20px; margin-left:5px;">
+  </p>
+</div>
+</body>
+</html>
